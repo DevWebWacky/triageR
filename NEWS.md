@@ -1,3 +1,12 @@
+# triageR 0.3.0
+
+* Added `tr_compare_models()`: fits several model engines on the same
+  train/test split, validates each, and returns a comparison table
+  (AUC, sensitivity, specificity, accuracy, Brier score) with an
+  overlaid ROC plot.
+* Survival examples and tests no longer depend on the `lung` dataset
+  or on optional packages being installed.
+
 # triageR 0.2.0
 
 * Added calibration plots (binned or smoothed) and Brier score to 

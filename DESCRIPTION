@@ -1,13 +1,13 @@
 Package: triageR
 Title: Automated Machine Learning and AI Agent Tools for Clinical Prediction Modelling
-Version: 0.2.0
+Version: 0.3.0
 Authors@R: 
     person("Uwakmfon", "Paul", , "uwakmfon31@gmail.com", role = c("aut", "cre", "cph"))
 Description: Provides a streamlined workflow for building, validating, and reporting clinical prediction models. Combines standard machine learning tools with an optional AI agent that recommends appropriate statistical methods, runs sensitivity analyses, and flags common pitfalls. Includes automated generation of reports aligned with TRIPOD+AI reporting guidance (Collins et al. (2024 <doi:10.1136/bmj-2023-078378>)) for reproducible, guideline-aligned research.
 License: MIT + file LICENSE
 Encoding: UTF-8
+Language: en-US
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 8.0.0
 URL: https://github.com/DevWebWacky/triageR, https://devwebwacky.github.io/triageR/
 BugReports: https://github.com/DevWebWacky/triageR/issues
 Suggests: 
@@ -42,3 +42,6 @@ Imports:
     workflows,
     yardstick
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.0
+Depends: 
+    R (>= 4.1.0)
