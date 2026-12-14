@@ -168,7 +168,7 @@ intended to support, not replace, expert clinical and statistical
 judgment. The TRIPOD+AI report generator is a drafting tool and does not
 guarantee full compliance with the TRIPOD+AI checklist, always review
 against the official checklist at the [EQUATOR
-Network](https://www.equator-network.org/).
+Network](https://equator-network.org/).
 
 ## License
 
