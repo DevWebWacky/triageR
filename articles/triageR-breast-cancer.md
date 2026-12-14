@@ -96,11 +96,11 @@ bc_val_glm <- tr_validate(bc_model_glm, newdata = bc_test)
 #> # A tibble: 5 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary        0.997 
+#> 1 roc_auc     binary        0.995 
 #> 2 sens        binary        0.962 
 #> 3 spec        binary        0.970 
 #> 4 accuracy    binary        0.967 
-#> 5 brier_score binary        0.0231
+#> 5 brier_score binary        0.0257
 #> 
 #> Confusion Matrix:
 #>            Truth
@@ -118,11 +118,11 @@ bc_val_rf  <- tr_validate(bc_model_rf, newdata = bc_test)
 #> # A tibble: 5 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary        0.990 
+#> 1 roc_auc     binary        0.987 
 #> 2 sens        binary        0.987 
 #> 3 spec        binary        0.962 
 #> 4 accuracy    binary        0.971 
-#> 5 brier_score binary        0.0314
+#> 5 brier_score binary        0.0321
 #> 
 #> Confusion Matrix:
 #>            Truth
@@ -145,11 +145,11 @@ bc_val_xgb <- tr_validate(bc_model_xgb, newdata = bc_test)
 #> # A tibble: 5 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary        0.987 
+#> 1 roc_auc     binary        0.983 
 #> 2 sens        binary        0.962 
 #> 3 spec        binary        0.947 
 #> 4 accuracy    binary        0.952 
-#> 5 brier_score binary        0.0329
+#> 5 brier_score binary        0.0340
 #> 
 #> Confusion Matrix:
 #>            Truth
@@ -177,9 +177,9 @@ tidyr::pivot_wider(bc_comparison, names_from = .metric, values_from = .estimate)
 #> # A tibble: 3 × 7
 #>   .estimator engine        roc_auc  sens  spec accuracy brier_score
 #>   <chr>      <chr>           <dbl> <dbl> <dbl>    <dbl>       <dbl>
-#> 1 binary     logistic_reg    0.997 0.962 0.970    0.967      0.0231
-#> 2 binary     random_forest   0.990 0.987 0.962    0.971      0.0314
-#> 3 binary     boost_tree      0.987 0.962 0.947    0.952      0.0329
+#> 1 binary     logistic_reg    0.995 0.962 0.970    0.967      0.0257
+#> 2 binary     random_forest   0.987 0.987 0.962    0.971      0.0321
+#> 3 binary     boost_tree      0.983 0.962 0.947    0.952      0.0340
 ```
 
 All three engines perform very well on this dataset (AUC \> 0.98),
@@ -253,16 +253,16 @@ bc_sensitivity <- tr_sensitivity(bc_train, bc_model_glm)
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
 #> 1 roc_auc     binary        0.995 
-#> 2 sens        binary        0.957 
+#> 2 sens        binary        0.951 
 #> 3 spec        binary        0.979 
-#> 4 accuracy    binary        0.971 
-#> 5 brier_score binary        0.0238
+#> 4 accuracy    binary        0.969 
+#> 5 brier_score binary        0.0235
 #> 
 #> Confusion Matrix:
 #>            Truth
 #> Prediction  benign malignant
-#>   benign       319         7
-#>   malignant      7       156
+#>   benign       319         8
+#>   malignant      7       155
 ```
 
 ![](triageR-breast-cancer_files/figure-html/unnamed-chunk-11-1.png)![](triageR-breast-cancer_files/figure-html/unnamed-chunk-11-2.png)
@@ -273,16 +273,16 @@ bc_sensitivity <- tr_sensitivity(bc_train, bc_model_glm)
     #>   .metric     .estimator .estimate
     #>   <chr>       <chr>          <dbl>
     #> 1 roc_auc     binary        0.994 
-    #> 2 sens        binary        0.939 
+    #> 2 sens        binary        0.947 
     #> 3 spec        binary        0.978 
-    #> 4 accuracy    binary        0.967 
-    #> 5 brier_score binary        0.0246
+    #> 4 accuracy    binary        0.969 
+    #> 5 brier_score binary        0.0242
     #> 
     #> Confusion Matrix:
     #>            Truth
     #> Prediction  benign malignant
-    #>   benign       317         8
-    #>   malignant      7       124
+    #>   benign       317         7
+    #>   malignant      7       125
 
 ![](triageR-breast-cancer_files/figure-html/unnamed-chunk-11-3.png)![](triageR-breast-cancer_files/figure-html/unnamed-chunk-11-4.png)
 
@@ -291,8 +291,8 @@ bc_sensitivity <- tr_sensitivity(bc_train, bc_model_glm)
     #> # A tibble: 2 × 7
     #>   scenario          .estimator roc_auc  sens  spec accuracy brier_score
     #>   <chr>             <chr>        <dbl> <dbl> <dbl>    <dbl>       <dbl>
-    #> 1 complete_case     binary       0.995 0.957 0.979    0.971      0.0238
-    #> 2 outliers_excluded binary       0.994 0.939 0.978    0.967      0.0246
+    #> 1 complete_case     binary       0.995 0.951 0.979    0.969      0.0235
+    #> 2 outliers_excluded binary       0.994 0.947 0.978    0.969      0.0242
     #> 
     #> Note: Compare AUC/sensitivity/specificity across scenarios. Large swings suggest the model is not robust to that assumption.
 

@@ -152,6 +152,7 @@ TRIPOD+AI report generation.
 | Data | [`tr_impute()`](https://devwebwacky.github.io/triageR/reference/tr_impute.md) | Multiple imputation (mice / missForest) |
 | Model | [`tr_fit()`](https://devwebwacky.github.io/triageR/reference/tr_fit.md) | Fit a binary clinical prediction model |
 | Model | [`tr_validate()`](https://devwebwacky.github.io/triageR/reference/tr_validate.md) | Discrimination metrics, confusion matrix, ROC curve, and calibration |
+| Model | [`tr_compare_models()`](https://devwebwacky.github.io/triageR/reference/tr_compare_models.md) | Compare multiple engines side by side with overlaid ROC curves |
 | Model | [`tr_explain()`](https://devwebwacky.github.io/triageR/reference/tr_explain.md) | Variable importance / SHAP explanations |
 | Survival | [`tr_fit_survival()`](https://devwebwacky.github.io/triageR/reference/tr_fit_survival.md) | Fit Cox PH or Random Survival Forest models |
 | Survival | [`tr_validate_survival()`](https://devwebwacky.github.io/triageR/reference/tr_validate_survival.md) | Concordance index (C-index) validation |

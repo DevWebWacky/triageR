@@ -126,17 +126,17 @@ pima_validation     <- tr_validate(pima_model, newdata = pima_test)
 #> # A tibble: 5 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary         0.873
-#> 2 sens        binary         0.742
-#> 3 spec        binary         0.797
+#> 1 roc_auc     binary         0.871
+#> 2 sens        binary         0.710
+#> 3 spec        binary         0.814
 #> 4 accuracy    binary         0.778
-#> 5 brier_score binary         0.142
+#> 5 brier_score binary         0.143
 #> 
 #> Confusion Matrix:
 #>           Truth
 #> Prediction No Yes
-#>        No  47   8
-#>        Yes 12  23
+#>        No  48   9
+#>        Yes 11  22
 ```
 
 ![](triageR-intro_files/figure-html/unnamed-chunk-8-1.png)![](triageR-intro_files/figure-html/unnamed-chunk-8-2.png)
@@ -148,17 +148,17 @@ pima_validation_rf  <- tr_validate(pima_model_rf, newdata = pima_test)
 #> # A tibble: 5 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary         0.858
-#> 2 sens        binary         0.774
-#> 3 spec        binary         0.831
-#> 4 accuracy    binary         0.811
-#> 5 brier_score binary         0.151
+#> 1 roc_auc     binary         0.864
+#> 2 sens        binary         0.742
+#> 3 spec        binary         0.780
+#> 4 accuracy    binary         0.767
+#> 5 brier_score binary         0.150
 #> 
 #> Confusion Matrix:
 #>           Truth
 #> Prediction No Yes
-#>        No  49   7
-#>        Yes 10  24
+#>        No  46   8
+#>        Yes 13  23
 ```
 
 ![](triageR-intro_files/figure-html/unnamed-chunk-8-3.png)![](triageR-intro_files/figure-html/unnamed-chunk-8-4.png)
@@ -170,17 +170,17 @@ pima_validation_xgb <- tr_validate(pima_model_xgb, newdata = pima_test)
 #> # A tibble: 5 × 3
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
-#> 1 roc_auc     binary         0.838
-#> 2 sens        binary         0.742
-#> 3 spec        binary         0.797
+#> 1 roc_auc     binary         0.832
+#> 2 sens        binary         0.774
+#> 3 spec        binary         0.780
 #> 4 accuracy    binary         0.778
-#> 5 brier_score binary         0.155
+#> 5 brier_score binary         0.153
 #> 
 #> Confusion Matrix:
 #>           Truth
 #> Prediction No Yes
-#>        No  47   8
-#>        Yes 12  23
+#>        No  46   7
+#>        Yes 13  24
 ```
 
 ![](triageR-intro_files/figure-html/unnamed-chunk-8-5.png)![](triageR-intro_files/figure-html/unnamed-chunk-8-6.png)
@@ -206,9 +206,9 @@ tidyr::pivot_wider(engine_comparison, names_from = .metric, values_from = .estim
 #> # A tibble: 3 × 7
 #>   .estimator engine        roc_auc  sens  spec accuracy brier_score
 #>   <chr>      <chr>           <dbl> <dbl> <dbl>    <dbl>       <dbl>
-#> 1 binary     logistic_reg    0.873 0.742 0.797    0.778       0.142
-#> 2 binary     random_forest   0.858 0.774 0.831    0.811       0.151
-#> 3 binary     boost_tree      0.838 0.742 0.797    0.778       0.155
+#> 1 binary     logistic_reg    0.871 0.710 0.814    0.778       0.143
+#> 2 binary     random_forest   0.864 0.742 0.780    0.767       0.150
+#> 3 binary     boost_tree      0.832 0.774 0.780    0.778       0.153
 ```
 
 ``` r
@@ -275,16 +275,16 @@ pima_sensitivity <- tr_sensitivity(pima_train, pima_model)
 #>   .metric     .estimator .estimate
 #>   <chr>       <chr>          <dbl>
 #> 1 roc_auc     binary         0.812
-#> 2 sens        binary         0.547
-#> 3 spec        binary         0.867
-#> 4 accuracy    binary         0.752
+#> 2 sens        binary         0.533
+#> 3 spec        binary         0.852
+#> 4 accuracy    binary         0.738
 #> 5 brier_score binary         0.166
 #> 
 #> Confusion Matrix:
 #>           Truth
 #> Prediction  No Yes
-#>        No  117  34
-#>        Yes  18  41
+#>        No  115  35
+#>        Yes  20  40
 ```
 
 ![](triageR-intro_files/figure-html/unnamed-chunk-14-1.png)![](triageR-intro_files/figure-html/unnamed-chunk-14-2.png)
@@ -294,17 +294,17 @@ pima_sensitivity <- tr_sensitivity(pima_train, pima_model)
     #> # A tibble: 5 × 3
     #>   .metric     .estimator .estimate
     #>   <chr>       <chr>          <dbl>
-    #> 1 roc_auc     binary         0.809
+    #> 1 roc_auc     binary         0.815
     #> 2 sens        binary         0.485
-    #> 3 spec        binary         0.863
-    #> 4 accuracy    binary         0.734
+    #> 3 spec        binary         0.854
+    #> 4 accuracy    binary         0.727
     #> 5 brier_score binary         0.165
     #> 
     #> Confusion Matrix:
     #>           Truth
     #> Prediction  No Yes
-    #>        No  113  35
-    #>        Yes  18  33
+    #>        No  111  35
+    #>        Yes  19  33
 
 ![](triageR-intro_files/figure-html/unnamed-chunk-14-3.png)![](triageR-intro_files/figure-html/unnamed-chunk-14-4.png)
 
@@ -313,8 +313,8 @@ pima_sensitivity <- tr_sensitivity(pima_train, pima_model)
     #> # A tibble: 2 × 7
     #>   scenario          .estimator roc_auc  sens  spec accuracy brier_score
     #>   <chr>             <chr>        <dbl> <dbl> <dbl>    <dbl>       <dbl>
-    #> 1 complete_case     binary       0.812 0.547 0.867    0.752       0.166
-    #> 2 outliers_excluded binary       0.809 0.485 0.863    0.734       0.165
+    #> 1 complete_case     binary       0.812 0.533 0.852    0.738       0.166
+    #> 2 outliers_excluded binary       0.815 0.485 0.854    0.727       0.165
     #> 
     #> Note: Compare AUC/sensitivity/specificity across scenarios. Large swings suggest the model is not robust to that assumption.
 
