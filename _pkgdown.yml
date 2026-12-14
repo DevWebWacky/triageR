@@ -1,4 +1,68 @@
 url: https://devwebwacky.github.io/triageR/
+
 template:
   bootstrap: 5
+  bslib:
+    primary: "#2C5F8A"
+    base_font: {google: "Inter"}
+    heading_font: {google: "Inter"}
 
+home:
+  title: "triageR: Clinical Prediction Modelling in R"
+  description: >
+    Build, validate, compare, and report clinical prediction models with an
+    optional AI agent for method recommendation and pipeline review.
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+  components:
+    articles:
+      text: Articles
+      menu:
+      - text: "Getting Started"
+        href: articles/triageR-intro.html
+      - text: "Case Study: Breast Cancer Diagnosis"
+        href: articles/triageR-breast-cancer.html
+      - text: "Survival Analysis with triageR"
+        href: articles/triageR-survival-analysis.html
+
+reference:
+- title: "Data Preparation"
+  desc: "Load, inspect, and impute clinical data"
+  contents:
+  - tr_load_clinical
+  - tr_check_missing
+  - tr_impute
+
+- title: "Model Fitting & Validation"
+  desc: "Fit, validate, and compare binary classification models"
+  contents:
+  - tr_fit
+  - tr_validate
+  - tr_compare_models
+  - tr_explain
+
+- title: "Survival Analysis"
+  desc: "Fit and validate time-to-event models"
+  contents:
+  - tr_fit_survival
+  - tr_validate_survival
+
+- title: "AI Agent"
+  desc: "AI-assisted method recommendation, sensitivity analysis, and pipeline review"
+  contents:
+  - tr_recommend_method
+  - tr_sensitivity
+  - tr_agent_review
+
+- title: "Reporting & App"
+  desc: "Generate TRIPOD+AI-aligned reports and launch the interactive app"
+  contents:
+  - tr_tripod_report
+  - tr_launch_app
+
+authors:
+  Uwakmfon Paul:
+    href: https://github.com/DevWebWacky

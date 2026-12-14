@@ -24,6 +24,7 @@ test_that("tr_fit_survival fits a random survival forest model", {
 })
 
 test_that("tr_fit_survival errors when time_col is missing", {
+  skip_if_not_installed("censored")
   df <- test_survival_helper_data()
   expect_error(
     tr_fit_survival(df, time_col = "not_a_column", event_col = "status", engine = "cox_ph"),
@@ -32,6 +33,7 @@ test_that("tr_fit_survival errors when time_col is missing", {
 })
 
 test_that("tr_fit_survival errors when event_col is not coded 0/1", {
+  skip_if_not_installed("censored")
   df <- test_survival_helper_data()
   df$status <- df$status + 1  # back to 1/2 coding
   expect_error(

@@ -28,7 +28,8 @@
 #' @export
 #'
 #' @examples
-#' if (requireNamespace("survival", quietly = TRUE)) {
+#' if (requireNamespace("survival", quietly = TRUE) &&
+#'     requireNamespace("censored", quietly = TRUE)) {
 #'   library(survival)
 #'   lung_clean <- lung
 #'   lung_clean$status <- lung_clean$status - 1  # convert 1/2 to 0/1

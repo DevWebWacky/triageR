@@ -2,6 +2,7 @@
 
 export(tr_agent_review)
 export(tr_check_missing)
+export(tr_compare_models)
 export(tr_explain)
 export(tr_fit)
 export(tr_fit_survival)

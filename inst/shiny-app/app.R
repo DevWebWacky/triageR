@@ -1,3 +1,10 @@
+# Explicit library calls so rsconnect/renv detects these as dependencies
+# (triageR uses them internally for random_forest/boost_tree engines)
+if (FALSE) {
+  library(ranger)
+  library(xgboost)
+}
+
 library(shiny)
 library(triageR)
 library(bslib)

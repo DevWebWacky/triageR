@@ -139,6 +139,7 @@ TRIPOD+AI report generation.
 | Data | `tr_impute()` | Multiple imputation (mice / missForest) |
 | Model | `tr_fit()` | Fit a binary clinical prediction model |
 | Model | `tr_validate()` | Discrimination metrics, confusion matrix, ROC curve, and calibration |
+| Model | `tr_compare_models()` | Compare multiple engines side by side with overlaid ROC curves |
 | Model | `tr_explain()` | Variable importance / SHAP explanations |
 | Survival | `tr_fit_survival()` | Fit Cox PH or Random Survival Forest models |
 | Survival | `tr_validate_survival()` | Concordance index (C-index) validation |
